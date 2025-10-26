@@ -1,0 +1,40 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int jumlahObat;
+
+    cout << "Masukkan jumlah obat: ";
+    cin >> jumlahObat;
+
+    // Array dua dimensi: [baris][kolom]
+    // kolom: 0 = nama, 1 = stok, 2 = harga
+    string obat[jumlahObat][3];
+
+    cout << "\n=== INPUT DATA OBAT ===\n";
+    for (int i = 0; i < jumlahObat; i++) {
+        cout << "\nObat ke-" << i + 1 << endl;
+        cout << "Nama obat   : ";
+        cin >> obat[i][0];
+        cout << "Jumlah/Stok : ";
+        cin >> obat[i][1];
+        cout << "Harga       : ";
+        cin >> obat[i][2];
+    }
+
+    cout << "\n=== DATA OBAT DI APOTEK ===\n";
+    cout << "----------------------------------\n";
+    cout << "No\tNama\tStok\tHarga\n";
+    cout << "----------------------------------\n";
+
+    for (int i = 0; i < jumlahObat; i++) {
+        cout << i + 1 << "\t" 
+             << obat[i][0] << "\t" 
+             << obat[i][1] << "\t" 
+             << obat[i][2] << endl;
+    }
+
+    cout << "----------------------------------\n";
+
+    return 0;
+}
